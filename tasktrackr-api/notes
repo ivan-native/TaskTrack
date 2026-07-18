@@ -1,0 +1,93 @@
+# data = [
+#     {
+#         "id": 1,
+#         "name": "Summer Launch",
+#         "due_date": datetime.now(),    
+#         "created_at": datetime.now()
+#     },
+#     {
+#         "id": 2,
+#         "name": "Summer Launch",
+#         "due_date": datetime.now(),    
+#         "created_at": datetime.now()       
+#     }
+#     ]
+
+
+# @app.get("/campaigns")
+# async def read_campaigns():
+#     return {"campaigns": data}
+
+# @app.get("/campaigns/{id}")
+# async def read_campaign(id: int):
+#     for campaign in data:
+#         if campaign.get("id") == id:
+#             return {"campaign": campaign}
+#     raise HTTPException(status_code=404)
+
+# @app.post("/campaigns", status_code=201)
+# async def create_campaign(body: dict[str, Any]):
+#     new : Any = {
+#         "id": randint(100, 1000),
+#         "name": body.get("name"),
+#         "due_date": body.get("due_date"),    
+#         "created_at": datetime.now()               
+#     }
+
+#     data.append(new)
+#     return {"campaign": new}
+
+# @app.put("/campaigns/{id}",)
+# async def update_campaign(id: int, body: dict[str, Any]):
+#     for index, campaign in enumerate(data):
+#         if campaign.get("id") == id:
+#             updated : Any = {
+#                 "id": id,
+#                 "name": body.get("name"),
+#                 "due_date": body.get("due_date"),    
+#                 "created_at": campaign.get("created_at")              
+#             }
+
+#             data[index] = updated
+#             return{"campaign": updated}
+#     raise HTTPException(status_code=404)
+
+# @app.delete("/campaigns/{id}",)
+# async def update_campaign(id: int):
+#     for index, campaign in enumerate(data):
+#         if campaign.get("id") == id:
+#             data.pop(index)
+#             return Response(status_code=204)
+#     raise HTTPException(status_code=404)
+
+
+
+
+
+
+# Old Tutorial, use for reference
+
+# items = []
+
+# class Item(BaseModel):
+#     text: str
+#     is_done: bool = False
+
+# # curl -X POST -H "Content-Type: appication/json" -d '{"text": "apple"}' 'http://127.0.0.1:8000/items'
+# @app.post("/items")
+# def create_item(item: Item):
+#     items.append(item)
+#     return items
+
+# # curl -X GET http://127.0.0.1:8000/items
+# @app.get("/items", response_model=list[Item])
+# def list_items(limit: int = 10):
+#     return items[0:limit]
+
+# # curl -X GET http://127.0.0.1:8000/items/0
+# @app.get("/items/{item_id}", response_model=Item)
+# def get_item(item_id: int) -> Item:
+#     if item_id < len(items):
+#         return items[item_id]
+#     else:
+#         raise HTTPException(status_code=404, detail=f"Item {item_id} not found")
